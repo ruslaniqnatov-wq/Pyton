@@ -1,0 +1,39 @@
+import random
+
+choices = ["камень", "ножницы", "бумага"]
+
+player_score = 0
+computer_score = 0
+
+while player_score < 3 and computer_score < 3:
+    player = input("Выбери камень, ножницы или бумагу: ").lower()
+
+    if player not in choices:
+        print("Неправильный выбор!")
+        continue
+
+    computer = random.choice(choices)
+
+    print("Компьютер выбрал:", computer)
+
+    if player == computer:
+        print("Ничья!")
+
+    elif (player == "камень" and computer == "ножницы") or \
+         (player == "ножницы" and computer == "бумага") or \
+         (player == "бумага" and computer == "камень"):
+
+        print("Ты победил!")
+        player_score += 1
+
+    else:
+        print("Компьютер победил!")
+        computer_score += 1
+
+    print("Твой счёт:", player_score)
+    print("Счёт компьютера:", computer_score)
+
+if player_score == 3:
+    print("ПОБЕДА!")
+else:
+    print("КОМПЬЮТЕР ПОБЕДИЛ!")
